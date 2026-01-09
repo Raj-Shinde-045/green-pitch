@@ -62,4 +62,5 @@ if __name__ == "__main__":
         age = sys.argv[3]
         
         result = explain_drill(drill, players, age)
+        print("--- Result ---")
         print(result)
