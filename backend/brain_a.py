@@ -8,9 +8,14 @@ from datetime import datetime, timedelta
 # from openai import OpenAI
 # client = OpenAI(api_key=os.environ.get("OPENAI_API_KEY"))
 
-def load_drills(filepath="backend/data/drills.json"):
+def load_drills(filepath=None):
+    if filepath is None:
+        # Default to relative path from this script
+        script_dir = os.path.dirname(os.path.abspath(__file__))
+        filepath = os.path.join(script_dir, "data", "drills.json")
+    
     try:
-        with open(filepath, 'r') as f:
+        with open(filepath, 'r', encoding='utf-8') as f:
             return json.load(f)
     except FileNotFoundError:
         print(f"Error: Could not find drill database at {filepath}")
